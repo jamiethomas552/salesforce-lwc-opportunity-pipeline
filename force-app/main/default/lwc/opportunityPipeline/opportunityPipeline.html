@@ -1,0 +1,73 @@
+<template>
+    <lightning-card title="Open Pipeline by Stage" icon-name="standard:opportunity">
+        <div slot="actions">
+            <lightning-input
+                type="toggle"
+                label="My opportunities only"
+                message-toggle-active=""
+                message-toggle-inactive=""
+                checked={myOnly}
+                onchange={handleScopeChange}
+                data-id="scope-toggle"
+            ></lightning-input>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading pipeline" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert" data-id="error">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:if={hasStages}>
+                <p class="slds-text-body_small slds-m-bottom_small" data-id="totals">
+                    {totalCount} open opportunities &middot;
+                    <lightning-formatted-number
+                        value={totalAmount}
+                        format-style="currency"
+                        maximum-fraction-digits="0"
+                    ></lightning-formatted-number>
+                </p>
+                <ul class="stage-list">
+                    <template for:each={stages} for:item="stage">
+                        <li key={stage.stage}>
+                            <button
+                                class={stage.cssClass}
+                                data-stage={stage.stage}
+                                onclick={handleStageClick}
+                                aria-pressed={stage.isSelected}
+                            >
+                                <span class="stage-name">{stage.stage}</span>
+                                <span class="stage-count">{stage.recordCount}</span>
+                                <lightning-formatted-number
+                                    value={stage.totalAmount}
+                                    format-style="currency"
+                                    maximum-fraction-digits="0"
+                                ></lightning-formatted-number>
+                            </button>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template lwc:if={showEmptyState}>
+                <p class="slds-text-color_weak" data-id="empty">No open opportunities.</p>
+            </template>
+
+            <template lwc:if={selectedStage}>
+                <h3 class="slds-text-heading_small slds-m-vertical_small">{selectedStage}</h3>
+                <lightning-datatable
+                    key-field="Id"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    data-id="detail-table"
+                ></lightning-datatable>
+            </template>
+        </div>
+    </lightning-card>
+</template>

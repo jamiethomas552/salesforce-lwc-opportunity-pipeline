@@ -1,0 +1,19 @@
+{
+  "name": "salesforce-lwc-opportunity-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lightning Web Component pipeline summary backed by a secure Apex controller (portfolio project).",
+  "license": "MIT",
+  "scripts": {
+    "lint": "prettier --check \"force-app/**/*.{cls,trigger,js,html,xml}\"",
+    "format": "prettier --write \"force-app/**/*.{cls,trigger,js,html,xml}\"",
+    "scan:secrets": "node scripts/scan-secrets.js",
+    "test:unit": "sfdx-lwc-jest"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "prettier-plugin-apex": "^2.1.4",
+    "@prettier/plugin-xml": "^3.4.1",
+    "@salesforce/sfdx-lwc-jest": "^7.0.1"
+  }
+}
